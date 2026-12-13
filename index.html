@@ -256,3 +256,46 @@ footer{padding:26px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
             <select id="margin"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option></select></div>
         </div>
         <div class="calc-out" style="grid-template-columns:1fr 1fr">
+          <div class="out"><b id="patchSize">8 × 7 cm</b><span>Cut your patch</span></div>
+          <div class="out"><b id="patchArea">56 cm²</b><span>Fabric needed</span></div>
+        </div>
+        <p class="meaning" id="patchMeaning"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="piece reveal" id="basket" data-tag="Pattern piece 03 · Mend basket">
+    <h2>Your mend basket</h2>
+    <p class="helper">Everything waiting for a needle, in one honest list. Mark repairs done and watch the tailor fees you saved add up. Sample items are marked — remove them any time.</p>
+    <div id="basketList"></div>
+    <form id="addForm" style="margin-top:20px">
+      <div class="form-grid">
+        <div class="field" style="margin:0"><label class="f" for="newName">Garment &amp; repair</label><input type="text" id="newName" placeholder="e.g. Black trousers — hem" maxlength="70"></div>
+        <div class="field" style="margin:0"><label class="f" for="newFee">Tailor fee (₹)</label><input type="number" id="newFee" value="120" min="0" max="5000" step="10"></div>
+        <div class="field" style="margin:0"><label class="f" for="newMins">Minutes</label><input type="number" id="newMins" value="20" min="1" max="600" step="5"></div>
+        <button class="btn" type="submit" id="addBtn">Add to basket</button>
+      </div>
+    </form>
+    <div class="data-row" style="justify-content:flex-start">
+      <button class="btn ghost small" type="button" id="copyBasket">Copy basket summary</button>
+      <button class="btn ghost small" type="button" id="removeSamples">Remove sample items</button>
+    </div>
+  </section>
+
+  <section class="piece reveal" id="measure" data-tag="Pattern piece 04 · Measurements">
+    <h2>Your measurements, tailor-ready</h2>
+    <p class="helper">Type inches, get centimetres instantly. Save once, then copy a clean note to hand your tailor — no more being measured three times.</p>
+    <div class="grid2">
+      <div id="measureList"></div>
+      <div>
+        <figure class="flatlay"><img src="mendkit-flatlay.webp" alt="Sewing kit flat-lay with thread spools, brass button dish, measuring tape and thimble on ivory linen" onerror="this.style.display='none'"></figure>
+        <p class="meaning" id="measureMeaning"></p>
+        <div class="data-row" style="justify-content:flex-start">
+          <button class="btn small" type="button" id="copyMeasure">Copy tailor note</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="piece reveal" id="labels" data-tag="Pattern piece 05 · Care labels">
+    <h2>Decode the care label</h2>
