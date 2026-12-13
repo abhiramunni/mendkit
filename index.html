@@ -600,3 +600,46 @@ function renderStitches(){
     sel.stitch=b.getAttribute("data-stitch");renderThread();renderStitches();
     toast(STITCHES[sel.stitch].label+" loaded into the thread calculator.");
   })});
+}
+
+/* ---------- kit & guides ---------- */
+function renderKit(){
+  $("#kitList").innerHTML=KIT.map(function(k,i){
+    var on=!!state.kit[i];
+    return '<button type="button" class="check-item'+(on?" ticked":"")+'" data-kit="'+i+'">'
+    +'<span class="box">'+(on?'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M2 7.5 L5.5 11 L12 3"/></svg>':'')+'</span><span><span class="ct"><strong>'+k[0]+'</strong></span><small>'+k[1]+'</small></span></button>';
+  }).join("");
+  $$("[data-kit]").forEach(function(b){b.addEventListener("click",function(){
+    var i=b.getAttribute("data-kit");state.kit[i]=!state.kit[i];save();renderKit();
+  })});
+  var have=KIT.filter(function(_,i){return state.kit[i]}).length;
+  $("#kitBar").style.width=Math.round(have/KIT.length*100)+"%";
+  $("#kitText").textContent=have+" of "+KIT.length+" in your tin"+(have===KIT.length?" — workshop complete. Nothing in your wardrobe can scare you now.":". Missing pieces cost ₹20–₹80 each at any fancy store.");
+}
+function renderGuides(){
+  $("#guideList").innerHTML=GUIDES.map(function(g,i){
+    return '<div class="guide"><button type="button" data-guide="'+i+'"><span>'+g[0]+'</span><span aria-hidden="true">+</span></button>'
+    +'<div class="gbody">'+g[1]+'</div></div>';
+  }).join("");
+  $$("[data-guide]").forEach(function(b){b.addEventListener("click",function(){
+    var card=b.parentNode,open=card.classList.contains("open");
+    $$("#guideList .guide").forEach(function(x){x.classList.remove("open")});
+    if(!open)card.classList.add("open");
+  })});
+}
+
+/* ---------- erase ---------- */
+var eraseArmed=false;
+$("#eraseAll").addEventListener("click",function(){
+  if(!eraseArmed){eraseArmed=true;this.textContent="Tap again to erase everything";setTimeout(function(){eraseArmed=false;$("#eraseAll").textContent="Erase all my MendKit data"},3500);return}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  state=JSON.parse(JSON.stringify(seed));state.seenIntro=true;state.seenCoach=true;save();
+  eraseArmed=false;this.textContent="Erase all my MendKit data";
+  renderBasket();renderMeasures();renderKit();toast("Erased. Fresh basket, fresh start.");
+});
+
+/* ---------- intro & coach ---------- */
+var COACH=[
+ ["Welcome to the workshop","MendKit helps you fix clothes instead of replacing them. Three quick stops, then it is yours."],
+ ["Start with triage","Pick what is broken at the top. You get an honest verdict — do it yourself, or pay a tailor — plus the exact steps."],
+ ["Your basket remembers","Add repairs, mark them mended, and watch the tailor fees you saved. Everything stays on this device only."]
