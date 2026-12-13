@@ -557,3 +557,46 @@ function renderMeasures(){
     return '<div class="measure-row"><div class="mname">'+m[1]+'<small>'+m[2]+'</small></div>'
     +'<input type="number" step="0.5" min="5" max="80" value="'+v+'" data-measure="'+m[0]+'" aria-label="'+m[1]+' in inches">'
     +'<div class="cm" id="cm-'+m[0]+'">'+(v*2.54).toFixed(1)+' cm</div></div>';
+  }).join("");
+  $$("[data-measure]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var v=Number(inp.value)||0;state.measures[inp.getAttribute("data-measure")]=v;save();
+      $("#cm-"+inp.getAttribute("data-measure")).textContent=(v*2.54).toFixed(1)+" cm";
+      renderMeasureMeaning();
+    });
+  });
+  renderMeasureMeaning();
+}
+function measureVal(k){var m=MEASURES.filter(function(x){return x[0]===k})[0];return state.measures[k]!=null?Number(state.measures[k]):m[3]}
+function renderMeasureMeaning(){
+  $("#measureMeaning").textContent="Chest "+measureVal("chest")+" in ("+(measureVal("chest")*2.54).toFixed(1)+" cm) and waist "+measureVal("waist")+" in ("+(measureVal("waist")*2.54).toFixed(1)+" cm) — that is roughly a size "+(measureVal("chest")<=36?"S":measureVal("chest")<=39?"M":measureVal("chest")<=42?"L":measureVal("chest")<=45?"XL":"XXL")+" in most Indian brands. Always check the brand chart; sizes wander.";
+}
+$("#copyMeasure").addEventListener("click",function(){
+  var lines=["My measurements (MendKit)"];
+  MEASURES.forEach(function(m){var v=measureVal(m[0]);lines.push(m[1]+": "+v+" in / "+(v*2.54).toFixed(1)+" cm")});
+  copyText(lines.join("\n"),"Tailor note copied.");
+});
+
+/* ---------- labels ---------- */
+function renderLabels(){
+  $("#labelGrid").innerHTML=LABELS.map(function(l,i){
+    return '<button type="button" class="label-card'+(i===sel.label?" on":"")+'" data-label="'+i+'">'
+    +'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+l.svg+'</svg>'
+    +'<div>'+l.name+'</div></button>';
+  }).join("");
+  $$("[data-label]").forEach(function(b){b.addEventListener("click",function(){sel.label=Number(b.getAttribute("data-label"));renderLabels()})});
+  $("#labelMeaning").textContent=LABELS[sel.label].name+": "+LABELS[sel.label].meaning;
+}
+
+/* ---------- stitches ---------- */
+function renderStitches(){
+  $("#stitchGrid").innerHTML=Object.keys(STITCHES).map(function(k){
+    var s=STITCHES[k];
+    return '<button type="button" class="stitch-card'+(k===sel.stitch?" on":"")+'" data-stitch="'+k+'">'
+    +'<svg viewBox="0 0 116 40" width="100%" height="40" fill="none" stroke="#c1532e" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="'+s.path+'"/></svg>'
+    +'<h3>'+s.label+'</h3><div class="diff">'+s.diff+' · thread × '+s.factor+'</div><p>'+s.use+'</p></button>';
+  }).join("");
+  $$("[data-stitch]").forEach(function(b){b.addEventListener("click",function(){
+    sel.stitch=b.getAttribute("data-stitch");renderThread();renderStitches();
+    toast(STITCHES[sel.stitch].label+" loaded into the thread calculator.");
+  })});
