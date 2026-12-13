@@ -299,3 +299,46 @@ footer{padding:26px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 
   <section class="piece reveal" id="labels" data-tag="Pattern piece 05 · Care labels">
     <h2>Decode the care label</h2>
+    <p class="helper">Those tiny symbols decide whether a garment lives for years or one wash. Tap any symbol for plain words.</p>
+    <div class="label-grid" id="labelGrid"></div>
+    <p class="meaning" id="labelMeaning" aria-live="polite"></p>
+  </section>
+
+  <section class="piece reveal" id="stitches" data-tag="Pattern piece 06 · Stitch library">
+    <h2>Six stitches cover almost everything</h2>
+    <p class="helper">Tap a stitch to load it into the thread calculator above. Master these six and there is very little you cannot repair at home.</p>
+    <div class="grid3" id="stitchGrid"></div>
+  </section>
+
+  <section class="piece reveal" id="kit" data-tag="Pattern piece 07 · Kit &amp; guides">
+    <h2>The ₹300 repair kit</h2>
+    <p class="helper">Everything below fits in a biscuit tin and costs less than one tailor visit. Tick what you own.</p>
+    <div class="grid2">
+      <div>
+        <div id="kitList"></div>
+        <div class="progress" aria-hidden="true"><i id="kitBar" style="width:0%"></i></div>
+        <p id="kitText" style="font-weight:700;color:var(--ink2)"></p>
+      </div>
+      <div id="guideList"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>MendKit</strong> — free, no signup, no tracking. Your basket, measurements and kit live only in this browser (localStorage).</p>
+    <p style="margin-top:6px">Estimates are friendly guides, not guarantees. For silk, wedding wear and expensive pieces, a good tailor is still money well spent.</p>
+    <div class="data-row">
+      <button class="btn ghost small" type="button" id="eraseAll">Erase all my MendKit data</button>
+    </div>
+  </footer>
+</div>
+</main>
+
+<div id="coach" role="dialog" aria-modal="true" aria-label="Quick tour">
+  <div class="coach-card">
+    <div class="coach-dots" id="coachDots"><i class="on"></i><i></i><i></i></div>
+    <h3 id="coachTitle">Welcome to the workshop</h3>
+    <p id="coachText"></p>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn ghost small" type="button" id="coachSkip">Skip tour</button>
+      <button class="btn small" type="button" id="coachNext">Next</button>
+    </div>
