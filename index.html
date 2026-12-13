@@ -643,3 +643,38 @@ var COACH=[
  ["Welcome to the workshop","MendKit helps you fix clothes instead of replacing them. Three quick stops, then it is yours."],
  ["Start with triage","Pick what is broken at the top. You get an honest verdict — do it yourself, or pay a tailor — plus the exact steps."],
  ["Your basket remembers","Add repairs, mark them mended, and watch the tailor fees you saved. Everything stays on this device only."]
+];
+var coachStep=0;
+function showCoach(){
+  $("#coachTitle").textContent=COACH[coachStep][0];
+  $("#coachText").textContent=COACH[coachStep][1];
+  $("#coachNext").textContent=coachStep===COACH.length-1?"Start mending":"Next";
+  $$("#coachDots i").forEach(function(d,i){d.classList.toggle("on",i===coachStep)});
+  $("#coach").classList.add("show");
+}
+function endCoach(){state.seenCoach=true;save();$("#coach").classList.remove("show")}
+$("#coachNext").addEventListener("click",function(){if(coachStep<COACH.length-1){coachStep++;showCoach()}else{endCoach()}});
+$("#coachSkip").addEventListener("click",endCoach);
+
+var introDone=false;
+function endIntro(){
+  if(introDone)return;introDone=true;
+  $("#intro").classList.add("gone");
+  var first=!state.seenIntro;state.seenIntro=true;save();
+  if(first&&!state.seenCoach)setTimeout(showCoach,450);
+}
+$("#introSkip").addEventListener("click",endIntro);
+$("#intro").addEventListener("click",function(e){if(e.target.id==="intro")endIntro()});
+setTimeout(endIntro,state.seenIntro?1400:4000);
+
+/* reveal on scroll */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
+  $$(".reveal").forEach(function(el){io.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- boot ---------- */
+renderTriage();renderThread();renderPatch();renderBasket();renderMeasures();renderLabels();renderStitches();renderKit();renderGuides();
+</script>
+</body>
+</html>
