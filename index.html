@@ -84,3 +84,46 @@ input[type=range]{width:100%;accent-color:var(--terra)}
 .verdict dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#d9b77c;font-weight:800}
 .verdict dd{font-weight:700;font-size:17px}
 .verdict ol{margin:6px 0 0 20px;color:#efdcba}
+.verdict ol li{margin:5px 0}
+.meaning{background:#fdf0d8;border-left:5px solid var(--amber);border-radius:0 14px 14px 0;padding:13px 16px;font-weight:600;color:#6b4210;margin-top:16px}
+/* calculator */
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.out{background:var(--paper);border:1.5px dashed var(--line);border-radius:16px;padding:16px;text-align:center}
+.out b{display:block;font-family:Fraunces,serif;font-size:27px;color:var(--rust)}
+.out span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.range-row{display:flex;align-items:center;gap:14px}
+.range-row output{font-family:Fraunces,serif;font-weight:900;font-size:20px;min-width:86px;text-align:right;color:var(--rust)}
+/* basket */
+.basket-item{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 17px;margin-bottom:11px}
+.basket-item.done{opacity:.72}
+.basket-item.done .bname{text-decoration:line-through}
+.bname{font-weight:800;font-size:16px}
+.bmeta{color:var(--ink2);font-size:13.5px}
+.pill{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:#f6e3c2;color:#7a4a12;white-space:nowrap}
+.pill.done{background:#e7dcc4;color:#5d4636}
+.icon-btn{border:1.5px solid var(--line);background:var(--cream);border-radius:11px;padding:8px 13px;font-weight:800;font-size:13px;white-space:nowrap}
+.icon-btn:hover{border-color:var(--terra);color:var(--terra)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--ink2);font-weight:600}
+.form-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:11px;align-items:end}
+/* measures */
+.measure-row{display:grid;grid-template-columns:1fr 110px 96px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.measure-row:last-child{border-bottom:none}
+.measure-row .mname{font-weight:700}
+.measure-row .mname small{display:block;color:var(--ink2);font-weight:500}
+.measure-row .cm{font-family:Fraunces,serif;font-weight:900;font-size:19px;color:var(--rust);text-align:right}
+/* labels + stitches */
+.label-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.label-card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:17px 12px;text-align:center;font-weight:700;font-size:14px;transition:all .15s}
+.label-card svg{width:44px;height:44px;margin-bottom:7px}
+.label-card.on{border-color:var(--terra);background:#fdf0e2;transform:translateY(-3px);box-shadow:var(--shadow)}
+.stitch-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:19px;text-align:left;width:100%}
+.stitch-card.on{border-color:var(--terra);background:#fdf0e2}
+.stitch-card h3{font-size:20px;margin:8px 0 4px}
+.stitch-card p{color:var(--ink2);font-size:14.5px}
+.stitch-card .diff{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+/* kit + guides */
+.check-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px;width:100%;text-align:left}
+.check-item .box{flex:none;width:24px;height:24px;border:2px solid var(--bronze);border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:900}
+.check-item.ticked .box{background:var(--terra);border-color:var(--terra)}
+.check-item.ticked .ct{text-decoration:line-through;color:var(--ink2)}
+.check-item small{display:block;color:var(--ink2)}
