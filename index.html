@@ -213,3 +213,46 @@ footer{padding:26px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
       <div>
         <div class="field"><label class="f" for="garment">Garment</label>
           <select id="garment"><option>Shirt</option><option>Trousers / jeans</option><option>Kurta</option><option>Dress</option><option>Sweater / knit</option><option>School uniform</option></select></div>
+        <div class="field"><label class="f">The problem</label><div class="chips" id="problemChips"></div></div>
+        <div class="field"><label class="f">Fabric</label><div class="chips" id="fabricChips"></div></div>
+        <p class="meaning" id="triageMeaning"></p>
+      </div>
+      <div class="verdict" aria-live="polite">
+        <span class="stamp" id="verdictStamp">Do it yourself</span>
+        <dl>
+          <div><dt>Stitch to use</dt><dd id="verdictStitch">Button cross</dd></div>
+          <div><dt>Time needed</dt><dd id="verdictTime">About 10 min</dd></div>
+          <div><dt>Difficulty</dt><dd id="verdictDiff">Easy</dd></div>
+          <div><dt>You will need</dt><dd id="verdictTools">Needle, thread, button</dd></div>
+        </dl>
+        <strong>How to do it</strong>
+        <ol id="verdictSteps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="piece reveal" id="maths" data-tag="Pattern piece 02 · The maths">
+    <h2>Thread, stitches &amp; patches</h2>
+    <p class="helper">Running out of thread mid-seam is the classic beginner heartbreak. Tell MendKit the seam and the stitch — it works out thread length (with spare for knots), stitch count, and the patch size for a hole.</p>
+    <div class="grid2">
+      <div>
+        <div class="field"><label class="f" for="seamLen">Seam length</label>
+          <div class="range-row"><input type="range" id="seamLen" min="2" max="80" value="20" step="1"><output id="seamOut">20 cm</output></div></div>
+        <div class="field"><label class="f">Stitch</label><div class="chips" id="stitchChips"></div></div>
+        <div class="calc-out">
+          <div class="out"><b id="threadLen">75 cm</b><span>Thread to cut</span></div>
+          <div class="out"><b id="stitchCount">50</b><span>Stitches, about</span></div>
+          <div class="out"><b id="needleSize">No. 7</b><span>Needle size</span></div>
+        </div>
+        <p class="meaning" id="threadMeaning"></p>
+      </div>
+      <div>
+        <h3 class="serif" style="font-size:24px;margin-bottom:6px">Patch for a hole</h3>
+        <p class="helper" style="margin-bottom:14px">A patch must overlap healthy fabric on every side, or it tears away again.</p>
+        <div class="grid3" style="grid-template-columns:1fr 1fr 1fr;gap:11px">
+          <div class="field"><label class="f" for="holeW">Hole width (cm)</label><input type="number" id="holeW" value="4" min="0.5" max="40" step="0.5"></div>
+          <div class="field"><label class="f" for="holeH">Hole height (cm)</label><input type="number" id="holeH" value="3" min="0.5" max="40" step="0.5"></div>
+          <div class="field"><label class="f" for="margin">Overlap (cm)</label>
+            <select id="margin"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+        </div>
+        <div class="calc-out" style="grid-template-columns:1fr 1fr">
