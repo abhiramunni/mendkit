@@ -170,3 +170,46 @@ footer{padding:26px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 <div id="intro" role="dialog" aria-label="MendKit intro">
   <svg class="needle" viewBox="0 0 150 90" fill="none" aria-hidden="true"><path d="M8 70 C40 20, 70 88, 102 34 C116 12, 132 18, 142 30" stroke="#e8a33d" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/><circle cx="142" cy="30" r="5" fill="#f7e8cf"/></svg>
   <div id="introTitle">MendKit</div>
+  <p id="introSub">Fix your clothes. Make them last.</p>
+  <div class="intro-bar"><i></i></div>
+  <button id="introSkip" type="button">Tap to skip</button>
+</div>
+
+<aside class="rail" aria-label="Sections">
+  <div class="logo" aria-hidden="true">M</div>
+  <a href="#triage">Triage</a><a href="#maths">Maths</a><a href="#basket">Basket</a>
+  <a href="#measure">Measure</a><a href="#labels">Labels</a><a href="#stitches">Stitches</a><a href="#kit">Kit</a>
+</aside>
+<div class="topbar"><b>MendKit</b><nav><a href="#triage">Triage</a><a href="#basket">Basket</a><a href="#stitches">Stitches</a></nav></div>
+
+<main>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow">The mending workshop</span>
+      <h1>That torn shirt is <em>not finished</em> yet.</h1>
+      <p class="lead">Most clothes die from small, fixable things — a lost button, a dropped hem, a split seam. MendKit tells you if you can fix it yourself, how long it will take, how much thread you need, and keeps your mend basket honest.</p>
+      <div class="hero-cta">
+        <a href="#triage"><button class="btn" type="button">What is broken?</button></a>
+        <a href="#basket"><button class="btn ghost" type="button">Open my mend basket</button></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statWaiting">1</b><span>Waiting to mend</span></div>
+        <div class="stat"><b id="statDone">2</b><span>Repairs done</span></div>
+        <div class="stat"><b id="statSaved">₹230</b><span>Tailor fees saved</span></div>
+        <div class="stat"><b id="statMinutes">35</b><span>Minutes invested</span></div>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="mendkit-hero.webp" alt="Hands hand-stitching terracotta linen beside brass scissors and thread spools in golden light" onerror="this.style.display='none'">
+      <figcaption>Ten quiet minutes can save a favourite shirt.</figcaption>
+    </figure>
+  </header>
+
+  <section class="piece reveal" id="triage" data-tag="Pattern piece 01 · Triage">
+    <h2>What is broken?</h2>
+    <p class="helper">Pick the garment, the problem and the fabric. You get a straight answer: fix it yourself or take it to a tailor, the stitch to use, and honest step-by-step instructions.</p>
+    <div class="grid2">
+      <div>
+        <div class="field"><label class="f" for="garment">Garment</label>
+          <select id="garment"><option>Shirt</option><option>Trousers / jeans</option><option>Kurta</option><option>Dress</option><option>Sweater / knit</option><option>School uniform</option></select></div>
