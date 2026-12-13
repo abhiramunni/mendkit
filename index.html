@@ -429,7 +429,7 @@ var MEASURES=[
  ["neck","Neck","Around the base, one finger loose",15.5]
 ];
 
- /* ---------- state ---------- */
+/* ---------- state ---------- */
 var KEY="mendkit_v1";
 var seed={basket:[
  {id:"s1",name:"Blue shirt — lost button (sample)",fee:80,mins:10,done:true,sample:true},
@@ -514,3 +514,46 @@ function renderBasket(){
     $$("#basketList .basket-item").forEach(function(row){
       row.addEventListener("click",function(e){
         var btn=e.target.closest?e.target.closest("[data-act]"):null;if(!btn)return;
+        var id=row.getAttribute("data-id");
+        var it=state.basket.filter(function(x){return x.id===id})[0];if(!it)return;
+        if(btn.getAttribute("data-act")==="toggle"){it.done=!it.done;toast(it.done?"Mended. That garment lives again.":"Back in the basket.")}
+        else{state.basket=state.basket.filter(function(x){return x.id!==id});toast("Removed from the basket.")}
+        save();renderBasket();
+      });
+    });
+  }
+  var done=state.basket.filter(function(x){return x.done});
+  var waiting=state.basket.filter(function(x){return !x.done});
+  $("#statWaiting").textContent=waiting.length;
+  $("#statDone").textContent=done.length;
+  $("#statSaved").textContent=inr(done.reduce(function(a,x){return a+Number(x.fee||0)},0));
+  $("#statMinutes").textContent=done.reduce(function(a,x){return a+Number(x.mins||0)},0);
+}
+$("#addForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#newName").value.trim();
+  if(!name){toast("Name the garment first — e.g. Black trousers, hem.");$("#newName").focus();return}
+  state.basket.unshift({id:"b"+Date.now(),name:name,fee:Math.max(0,Number($("#newFee").value)||0),mins:Math.max(1,Number($("#newMins").value)||20),done:false});
+  $("#newName").value="";save();renderBasket();toast("Added to your mend basket.");
+});
+$("#copyBasket").addEventListener("click",function(){
+  var done=state.basket.filter(function(x){return x.done}),waiting=state.basket.filter(function(x){return !x.done});
+  var lines=["My MendKit basket","Waiting ("+waiting.length+"):"];
+  waiting.forEach(function(x){lines.push("- "+x.name+" (tailor ~"+inr(x.fee)+", ~"+x.mins+" min)")});
+  lines.push("Mended ("+done.length+"), tailor fees saved: "+inr(done.reduce(function(a,x){return a+Number(x.fee||0)},0)));
+  done.forEach(function(x){lines.push("- "+x.name)});
+  copyText(lines.join("\n"),"Basket summary copied.");
+});
+$("#removeSamples").addEventListener("click",function(){
+  var before=state.basket.length;
+  state.basket=state.basket.filter(function(x){return !x.sample});state.samples=false;save();renderBasket();
+  toast(before>state.basket.length?"Sample items removed.":"No sample items left.");
+});
+
+/* ---------- measures ---------- */
+function renderMeasures(){
+  $("#measureList").innerHTML=MEASURES.map(function(m){
+    var v=state.measures[m[0]]!=null?state.measures[m[0]]:m[3];
+    return '<div class="measure-row"><div class="mname">'+m[1]+'<small>'+m[2]+'</small></div>'
+    +'<input type="number" step="0.5" min="5" max="80" value="'+v+'" data-measure="'+m[0]+'" aria-label="'+m[1]+' in inches">'
+    +'<div class="cm" id="cm-'+m[0]+'">'+(v*2.54).toFixed(1)+' cm</div></div>';
