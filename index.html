@@ -471,3 +471,46 @@ function renderTriage(){
   $("#triageMeaning").textContent=tailor
     ? "Honest answer: "+f.label.toLowerCase()+" plus this repair is where home fixes go wrong. A tailor will charge roughly ₹150–₹300 and the "+g.toLowerCase()+" will look untouched."
     : "Good news — a "+g.toLowerCase()+" with this problem is a classic home fix. Set aside "+mins+" quiet minutes, good light, and you save a tailor trip.";
+}
+$("#garment").addEventListener("change",renderTriage);
+
+/* ---------- thread & patch ---------- */
+function renderThread(){
+  chipRow("#stitchChips",STITCHES,sel.stitch,function(k){sel.stitch=k;renderThread();renderStitches()});
+  var len=Number($("#seamLen").value)||20, st=STITCHES[sel.stitch];
+  $("#seamOut").textContent=len+" cm";
+  var thread=Math.round(len*st.factor+15);
+  var count=Math.round(len/st.spacing);
+  $("#threadLen").textContent=thread+" cm";
+  $("#stitchCount").textContent=count;
+  $("#needleSize").textContent=FABRICS[sel.fabric].needle;
+  $("#threadMeaning").textContent="Cut "+thread+" cm of thread for a "+len+" cm seam in "+st.label.toLowerCase()+" — that includes 15 cm spare for the starting knot and finishing off. Longer than your forearm? Work in two lengths; very long thread tangles.";
+}
+$("#seamLen").addEventListener("input",renderThread);
+function renderPatch(){
+  var w=Math.max(0,Number($("#holeW").value)||0),h=Math.max(0,Number($("#holeH").value)||0),m=Number($("#margin").value)||2;
+  var pw=w+2*m,ph=h+2*m,area=Math.round(pw*ph);
+  function fmt(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,"")}
+  $("#patchSize").textContent=fmt(pw)+" × "+fmt(ph)+" cm";
+  $("#patchArea").textContent=area+" cm²";
+  $("#patchMeaning").textContent="Cut a "+fmt(pw)+" × "+fmt(ph)+" cm patch so it overlaps healthy fabric by "+fmt(m)+" cm on every side. Stitch around the patch edge, then a second row closer to the hole for strength.";
+}
+["holeW","holeH"].forEach(function(id){$("#"+id).addEventListener("input",renderPatch)});
+$("#margin").addEventListener("change",renderPatch);
+
+/* ---------- basket ---------- */
+function renderBasket(){
+  var list=$("#basketList");
+  if(!state.basket.length){list.innerHTML='<div class="empty">Your mend basket is empty. Either everything you own is perfect, or the pile on the chair says otherwise — add the first repair below.</div>'}
+  else{
+    list.innerHTML=state.basket.map(function(it){
+      return '<div class="basket-item'+(it.done?" done":"")+'" data-id="'+esc(it.id)+'">'
+      +'<div style="flex:1"><div class="bname">'+esc(it.name)+'</div>'
+      +'<div class="bmeta">Tailor would charge about '+inr(it.fee)+' · about '+it.mins+' min of your time</div></div>'
+      +'<span class="pill'+(it.done?" done":"")+'">'+(it.done?"Mended":"Waiting")+'</span>'
+      +'<button class="icon-btn" type="button" data-act="toggle">'+(it.done?"Reopen":"Mark mended")+'</button>'
+      +'<button class="icon-btn" type="button" data-act="del" aria-label="Delete">Delete</button></div>';
+    }).join("");
+    $$("#basketList .basket-item").forEach(function(row){
+      row.addEventListener("click",function(e){
+        var btn=e.target.closest?e.target.closest("[data-act]"):null;if(!btn)return;
