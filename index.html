@@ -385,3 +385,46 @@ var FABRICS={
  silk:{label:"Silk / delicate",factor:1.6,needle:"No. 10 (fine)"}
 };
 var STITCHES={
+ running:{label:"Running stitch",factor:2,spacing:0.5,diff:"Easy",use:"Gathering, basting, quick joins. The in-out-in-out stitch everyone learns first.",path:"M4 20 H22 M34 20 H52 M64 20 H82 M94 20 H112"},
+ back:{label:"Backstitch",factor:3,spacing:0.4,diff:"Easy",use:"The strongest hand stitch. Split seams, zips, anywhere a machine would go.",path:"M4 20 H112"},
+ blanket:{label:"Blanket stitch",factor:4,spacing:0.6,diff:"Medium",use:"Finishing raw edges so they do not fray — patches, felt, blanket borders.",path:"M8 6 V30 H26 V6 M26 30 H44 V6 M44 30 H62 V6 M62 30 H80 V6 M80 30 H98 V6"},
+ hem:{label:"Blind hem",factor:2.5,spacing:0.8,diff:"Medium",use:"Trouser and skirt hems that must look untouched from outside.",path:"M4 28 L24 10 L44 28 L64 10 L84 28 L104 10"},
+ ladder:{label:"Ladder stitch",factor:2.5,spacing:0.5,diff:"Medium",use:"Closing tears and cushion openings invisibly, from the outside.",path:"M14 6 V34 M44 6 V34 M74 6 V34 M104 6 V34 M14 14 H44 M44 26 H74 M74 14 H104"},
+ whip:{label:"Whipstitch",factor:3,spacing:0.5,diff:"Easy",use:"Joining two edges and wrapping over them — appliqué, patch edges.",path:"M8 32 L26 8 M30 32 L48 8 M52 32 L70 8 M74 32 L92 8 M96 32 L112 10"}
+};
+var LABELS=[
+ {name:"Wash 30°",svg:'<path d="M6 14 H38 L34 36 H10 Z M12 22 q5-5 10 0 q5 5 10 0" /><text x="22" y="33" text-anchor="middle" font-size="10" fill="currentColor" stroke="none">30</text>',meaning:"Machine wash cool, at or below 30°C. Gentle on colour and elastic — when in doubt, this is the safe wash."},
+ {name:"Hand wash",svg:'<path d="M6 16 H38 L34 36 H10 Z M16 8 q6 4 12 0 M14 12 q8 5 16 0"/>',meaning:"Hand wash only, in cool water, squeezing gently. Never wring — roll in a towel to remove water instead."},
+ {name:"Do not bleach",svg:'<path d="M22 8 L38 34 H6 Z M10 12 L34 36"/>',meaning:"No bleach of any kind, including oxygen 'colour-safe' bleach. It will eat the dye and weaken the fibres."},
+ {name:"Tumble dry low",svg:'<rect x="8" y="8" width="28" height="28"/><circle cx="22" cy="22" r="9"/><circle cx="22" cy="22" r="1.6" fill="currentColor"/>',meaning:"Tumble dry on low heat. One dot means low, two dots medium. Heat is what shrinks cotton and kills elastic."},
+ {name:"Do not tumble",svg:'<rect x="8" y="8" width="28" height="28"/><circle cx="22" cy="22" r="9"/><path d="M10 10 L34 34"/>',meaning:"Never tumble dry. Hang it up or lay it flat — the dryer would shrink, twist or melt this fabric."},
+ {name:"Iron medium",svg:'<path d="M8 32 H38 L30 18 H14 Z M16 18 q6-8 14 0"/><circle cx="20" cy="27" r="1.6" fill="currentColor"/><circle cx="27" cy="27" r="1.6" fill="currentColor"/>',meaning:"Iron at medium heat (two dots, about 150°C) — right for cotton blends and linen mixes. One dot is silk, three is pure cotton/linen."},
+ {name:"Dry clean only",svg:'<circle cx="22" cy="22" r="14"/>',meaning:"Dry clean only — water would shrink, stain or ruin the structure. Budget for this before buying, not after."},
+ {name:"Dry in shade",svg:'<path d="M6 10 H38 M22 10 V34 M12 18 h20 M14 26 h16"/><path d="M30 4 l4 4 M36 4 l-2 5"/>',meaning:"Hang to dry away from direct sun. Sunlight fades dark colours fast — inside-out in the shade keeps blacks black."}
+];
+var KIT=[
+ ["Needles, assorted sizes","A mixed pack covers everything from silk to denim."],
+ ["Thread: black, white, navy, grey","These four colours match 90% of a wardrobe."],
+ ["Spare buttons tin","Save every spare button that comes with new clothes."],
+ ["Small sharp scissors","Fabric scissors only — paper dulls them fast."],
+ ["Pins + safety pins","Pins hold hems; safety pins thread elastic."],
+ ["Measuring tape","For hems, elastic and tailor measurements."],
+ ["Seam ripper","Undoing a mistake cleanly beats tearing it out."],
+ ["Iron-on patches","Instant fix for jeans knees and elbow wear."]
+];
+var GUIDES=[
+ ["Thread a needle without tears","Cut thread at an angle, wet the end lightly, and push it through the eye against a white background so you can see. Thread length: about one forearm (45 cm) — longer thread knots itself. Double it for buttons and seams, single for hems."],
+ ["Match thread colour like a tailor","Match to the darker shade in the fabric, never the lighter — dark thread disappears, light thread shouts. Check the spool against the garment in daylight, not tube light. When nothing matches, grey works on almost everything."],
+ ["When to pay a tailor instead","Silk and wedding wear, zip replacements, taking in a blazer, reweaving expensive wool, and anything where a mistake costs more than the garment. A good tailor charges ₹80–₹300 for most small jobs — worth it when the piece matters."],
+ ["Stop small damage becoming big","A loose button resewn today is 10 minutes; lost, it is a hunt for a matching set. A tiny hole darned now stays tiny; washed three times, it doubles. Keep the mend basket visible, not buried in a cupboard."],
+ ["Wash less, mend less","Most clothes do not need washing after one wear — air them overnight instead. Wash inside-out, cool, and skip the dryer: heat and friction are what thin fabric, fade colour and kill elastic."],
+ ["Visible mending is a style now","Contrasting thread, sashiko-style running stitch and bold patches turn a repair into a feature. On denim especially, a neat visible mend looks intentional — and saves a pair of jeans from landfill."]
+];
+var MEASURES=[
+ ["chest","Chest","Around the fullest part, tape level",38],
+ ["waist","Waist","At the navel, relaxed, do not pull in",32],
+ ["shoulder","Shoulder","Seam to seam across the back",17.5],
+ ["sleeve","Sleeve","Shoulder point to wrist bone",24],
+ ["inseam","Inseam","Crotch seam to ankle, for trousers",30],
+ ["neck","Neck","Around the base, one finger loose",15.5]
+];
