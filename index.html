@@ -342,3 +342,46 @@ footer{padding:26px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
       <button class="btn ghost small" type="button" id="coachSkip">Skip tour</button>
       <button class="btn small" type="button" id="coachNext">Next</button>
     </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function inr(n){return "₹"+Number(n).toLocaleString("en-IN")}
+var toastTimer=null;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function copyText(text,msg){
+  function done(){toast(msg)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+}
+
+/* ---------- data ---------- */
+var PROBLEMS={
+ button:{label:"Lost button",time:10,diff:1,stitch:"Button cross",tools:"Needle, thread, spare button",
+  steps:["Thread the needle and knot the end. Push up through the fabric where the button sat.","Pass through two opposite holes of the button, down through the fabric. Repeat 4 times.","Wrap the thread around the bundle under the button 3 times to make a small stem.","Push the needle to the back, knot twice against the fabric, trim close."]},
+ hem:{label:"Hem fallen down",time:25,diff:2,stitch:"Blind hem stitch",tools:"Needle, matching thread, pins, iron",
+  steps:["Iron the fallen hem back along its original crease and pin every 5 cm.","Knot thread inside the fold so the knot stays hidden.","Take a tiny bite of the outer fabric (2–3 mm), then a longer bite inside the fold. Repeat.","Keep stitches loose — a tight hem puckers. Press lightly when done."]},
+ tear:{label:"Small tear / rip",time:20,diff:2,stitch:"Ladder stitch",tools:"Needle, thread, small patch if needed",
+  steps:["Trim loose threads. If fabric is missing, pin a patch behind the tear first.","Fold both torn edges inward a few millimetres and pin together.","Alternate tiny stitches left edge, right edge, like rungs of a ladder.","Pull gently every few stitches — the seam should nearly disappear. Knot inside."]},
+ seam:{label:"Seam split open",time:15,diff:1,stitch:"Backstitch",tools:"Needle, strong thread, pins",
+  steps:["Turn the garment inside out and pin along the original stitch line.","Backstitch: come up, go back down one stitch behind, come up one stitch ahead.","Keep stitches about 4 mm. Overlap the old seam by 2 cm at both ends.","Knot, trim, turn right side out and press."]},
+ zip:{label:"Zip stuck / broken",time:12,diff:2,stitch:"Graphite + slider squeeze",tools:"Pencil, pliers, candle or soap",
+  steps:["Rub a pencil tip or candle along the zip teeth — graphite and wax are dry lubricants.","Work the slider gently up and down. Never yank; teeth bend.","If it still gapes, squeeze the slider's sides very gently with pliers.","A zip with missing teeth needs a tailor — that is a full replacement."]},
+ knit:{label:"Hole in knit / sweater",time:30,diff:3,stitch:"Swiss darning",tools:"Darning needle, matching yarn, a mug or egg",
+  steps:["Stretch the hole gently over a mug so the knit lies flat.","Weave vertical threads across the hole, anchored in healthy knit on both sides.","Weave horizontally over-under through them, leaving slight looseness.","Knit shrinks back when released — too tight looks worse than the hole."]},
+ elastic:{label:"Elastic gone loose",time:20,diff:2,stitch:"Running stitch + safety pin",tools:"New elastic, safety pin, scissors",
+  steps:["Measure new elastic: waist size minus about 5 cm for a snug fit.","Pin a safety pin to one end and feed it through the waistband channel.","Overlap the ends by 2 cm and stitch a firm square over the join.","Spread the gathers evenly and close the channel opening."]}
+};
+var FABRICS={
+ cotton:{label:"Cotton",factor:1,needle:"No. 7"},
+ linen:{label:"Linen",factor:1.1,needle:"No. 7"},
+ denim:{label:"Denim",factor:1.5,needle:"No. 5 (jeans)"},
+ knit:{label:"Knit / jersey",factor:1.3,needle:"Ballpoint No. 8"},
+ silk:{label:"Silk / delicate",factor:1.6,needle:"No. 10 (fine)"}
+};
+var STITCHES={
