@@ -1,0 +1,11 @@
+MendKit — file manifest
+index.html          The whole app (single file, no build step)
+mendkit-hero.webp   AI-generated hero photograph (warm editorial)
+mendkit-flatlay.webp AI-generated sewing-kit flat-lay photograph
+favicon.svg         Needle-and-thread favicon
+404.html            Friendly not-found page
+robots.txt          Allow all crawlers
+.nojekyll           Serve files as-is on GitHub Pages
+qa-test.js          Headless jsdom QA suite (72 assertions)
+README.md           Documentation
+LICENSE             MIT
