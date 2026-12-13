@@ -428,3 +428,46 @@ var MEASURES=[
  ["inseam","Inseam","Crotch seam to ankle, for trousers",30],
  ["neck","Neck","Around the base, one finger loose",15.5]
 ];
+
+ /* ---------- state ---------- */
+var KEY="mendkit_v1";
+var seed={basket:[
+ {id:"s1",name:"Blue shirt — lost button (sample)",fee:80,mins:10,done:true,sample:true},
+ {id:"s2",name:"Jeans — hem fallen (sample)",fee:150,mins:25,done:true,sample:true},
+ {id:"s3",name:"Kurta — small tear at pocket (sample)",fee:120,mins:20,done:false,sample:true}
+],kit:{0:true,1:true,3:true},measures:{},seenIntro:false,seenCoach:false,samples:true};
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||null}catch(e){state=null}
+if(!state||!Array.isArray(state.basket)){state=JSON.parse(JSON.stringify(seed))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+save();
+
+var sel={problem:"button",fabric:"cotton",stitch:"back",label:0};
+
+/* ---------- triage ---------- */
+function chipRow(elId,items,current,onPick){
+  var el=$(elId);el.innerHTML="";
+  Object.keys(items).forEach(function(k){
+    var b=document.createElement("button");b.type="button";b.className="chip"+(k===current?" on":"");
+    b.textContent=items[k].label;b.setAttribute("data-key",k);
+    b.addEventListener("click",function(){onPick(k)});
+    el.appendChild(b);
+  });
+}
+function renderTriage(){
+  chipRow("#problemChips",PROBLEMS,sel.problem,function(k){sel.problem=k;renderTriage()});
+  chipRow("#fabricChips",FABRICS,sel.fabric,function(k){sel.fabric=k;renderTriage();renderThread()});
+  var p=PROBLEMS[sel.problem],f=FABRICS[sel.fabric];
+  var mins=Math.max(5,Math.round(p.time*f.factor/5)*5);
+  var diff=p.diff+((sel.fabric==="silk"||sel.fabric==="denim")&&p.diff<3?1:0);
+  var tailor=(sel.fabric==="silk"&&(sel.problem==="tear"||sel.problem==="zip"||sel.problem==="knit"))||(sel.fabric==="denim"&&sel.problem==="zip");
+  $("#verdictStamp").textContent=tailor?"Take it to a tailor":"Do it yourself";
+  $("#verdictStitch").textContent=p.stitch;
+  $("#verdictTime").textContent="About "+mins+" min";
+  $("#verdictDiff").textContent=["","Easy","Medium","Tricky"][diff];
+  $("#verdictTools").textContent=p.tools;
+  $("#verdictSteps").innerHTML=p.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
+  var g=$("#garment").value;
+  $("#triageMeaning").textContent=tailor
+    ? "Honest answer: "+f.label.toLowerCase()+" plus this repair is where home fixes go wrong. A tailor will charge roughly ₹150–₹300 and the "+g.toLowerCase()+" will look untouched."
+    : "Good news — a "+g.toLowerCase()+" with this problem is a classic home fix. Set aside "+mins+" quiet minutes, good light, and you save a tailor trip.";
